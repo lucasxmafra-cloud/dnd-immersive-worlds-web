@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c1a">
+  <meta name="description" content="Um lugar à mesa. Um mundo ao redor. Protótipo de ambientes imersivos para RPG.">
+  <title>D&D Immersive Worlds · Panorama 360°</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/aframe-1.7.1.min.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a-scene renderer="antialias: true; colorManagement: true; maxCanvasWidth: 4096; maxCanvasHeight: 4096"
+    webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: " xr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+    <a-assets timeout="20000"><img id="panorama" src="./assets/panorama.jpg" alt="Panorama de colinas e céu parcialmente nublado"></a-assets>
+    <a-sky id="sky" src="#panorama" rotation="0 -90 0" radius="100" segments-width="64" segments-height="32"></a-sky>
+    <a-entity id="observer" camera="active: true" position="0 0 0"
+      look-controls="pointerLockEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: false"
+      wasd-controls="enabled: false"></a-entity>
+  </a-scene>
+  <div class="shade" aria-hidden="true"></div>
+  <header><a class="brand" href="./"><span class="sigil" aria-hidden="true">◇</span><span>D&D <b>IMMERSIVE WORLDS</b></span></a><span class="badge">PROTÓTIPO · MISSÃO 01</span></header>
+  <main class="panel">
+    <p class="eyebrow">UM LUGAR À MESA. UM MUNDO AO REDOR.</p>
+    <h1>Além do<br>horizonte.</h1>
+    <p class="intro">Entre na paisagem. Olhe ao redor.<br>Deixe a próxima história começar.</p>
+    <div class="location"><span class="dot"></span><div><strong>Colinas de Kloofendal</strong><span>África do Sul · Panorama 360°</span></div></div>
+    <button id="enter-vr" disabled>Verificando realidade virtual…</button>
+    <p id="status" role="status" aria-live="polite">Carregando panorama…</p>
+    <details><summary>Como explorar</summary><p>No computador, clique e arraste a paisagem. No celular, deslize o dedo. No Quest, entre em VR e mova a cabeça. Para encerrar a experiência imersiva, use o menu do navegador/Meta.</p></details>
+    <button id="hide-panel" class="quiet">Ocultar painel ↗</button>
+  </main>
+  <button id="show-panel" class="restore" hidden>Mostrar painel</button>
+  <footer><span>360° <i> / </i> ARRASTE PARA OLHAR AO REDOR</span><a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy" target="_blank" rel="noopener noreferrer">Panorama: Poly Haven · CC0 ↗</a></footer>
+  <noscript>Ative o JavaScript para visualizar o ambiente 360°.</noscript>
+</body>
+</html>
