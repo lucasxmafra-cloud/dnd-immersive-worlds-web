@@ -1,4 +1,4 @@
-import {BattleSoundscape,battleSoundscape} from './battle-audio.js?v=3f';
+import {BattleSoundscape,battleSoundscape} from './battle-audio.js?v=3f2';
 import {startComparison} from './compare-viewer.js?v=3';
 const scene=document.querySelector('a-scene'),button=document.querySelector('#audio-toggle'),status=document.querySelector('#audio-status');
 const audio=new BattleSoundscape(scene,battleSoundscape,({state,message})=>{

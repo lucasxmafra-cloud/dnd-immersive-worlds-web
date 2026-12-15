@@ -12,7 +12,8 @@ battle-wind, battle-monument, battle-aura, battle-morgrath, battle-wings,
 battle-thunder, battle-magic, battle-debris, battle-bell, battle-diagnostic:
 original deterministic digital sound design, not real field/animal recordings.
 The same mono diagnostic signal is used in all five directions.
-torch.mp3 is reused from the approved sound bank; see LICENSES-AUDIO.txt.
+torch.mp3 and wood.mp3 are reused unchanged from the approved sound bank;
+see LICENSES-AUDIO.txt.
 
 These new audio outputs are offered under CC BY-NC-SA 4.0 where copyright or
 related rights apply. Attribution: D&D Immersive Worlds and the AI model above.

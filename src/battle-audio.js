@@ -14,6 +14,7 @@ export const battleSoundscape={
     ...[-55,0,55].map(angle=>({file:'battle-magic.mp3',position:at(angle,1,5),gain:.5,interval:[32,75]})),
     ...[-110,10,125].map(angle=>({file:'battle-thunder.mp3',position:at(angle,5,6),gain:.5,interval:[61,126]})),
     {file:'battle-debris.mp3',position:at(-100,0,5),gain:.45,interval:[42,99]},
+    {file:'wood.mp3',position:at(110,2,5),gain:.45,interval:[70,140]},
     {file:'battle-bell.mp3',position:at(180,1,8),gain:.65,interval:[90,160]}
   ]
 };
