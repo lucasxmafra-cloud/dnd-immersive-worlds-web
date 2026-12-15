@@ -1,0 +1,29 @@
+D&D IMMERSIVE WORLDS — BATTLE AUDIO / VISUAL EXPERIMENT
+
+battle-music.mp3: generated locally with Meta/Facebook MusicGen Small.
+https://huggingface.co/facebook/musicgen-small
+Model weights CC BY-NC 4.0; inference code MIT. Eight sequential short segments
+with eight-second audio conditioning, join crossfades and bounded loudness
+adjustment, then circular crossfade. Not a single native long-form generation.
+The prompt requests wordless choir and no intelligible lyrics; human audition
+is needed to assess the actual composition. No existing song was sampled.
+
+battle-wind, battle-monument, battle-aura, battle-morgrath, battle-wings,
+battle-thunder, battle-magic, battle-debris, battle-bell, battle-diagnostic:
+original deterministic digital sound design, not real field/animal recordings.
+The same mono diagnostic signal is used in all five directions.
+torch.mp3 is reused from the approved sound bank; see LICENSES-AUDIO.txt.
+
+These new audio outputs are offered under CC BY-NC-SA 4.0 where copyright or
+related rights apply. Attribution: D&D Immersive Worlds and the AI model above.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+New integrated panoramas are experimental generated artwork based on the
+user-authorized battle reference. FLUX.2 Klein 4B model/ERP adapter Apache-2.0;
+Selected identity reconstruction uses SDXL inpainting and IP-Adapter Plus,
+https://huggingface.co/h94/IP-Adapter (Apache-2.0 adapter/vision repository).
+FLUX.2 Klein 9B was evaluated privately under its Non-Commercial v2.1 terms;
+its weak identity trials were not selected for the published new reconstruction.
+Models are not distributed. This notice does not grant rights to campaign
+characters, unrelated campaign content or the original reference image.
+No paid service was used. Earlier experiments and their notices are preserved.

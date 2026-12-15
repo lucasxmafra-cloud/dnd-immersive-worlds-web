@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111c1a">
+  <title>Batalha · Elysia e Morgrath</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .panel{width:min(440px,86vw);top:110px;bottom:75px;transform:none;overflow:auto;padding:0 12px 12px 0}
+    h1{font-size:clamp(34px,4vw,52px);letter-spacing:-1px;margin:12px 0}.intro{display:block;font-size:13px;line-height:1.5}
+    select{width:100%;background:#14231c;color:#f8f4e9;border:1px solid #d7bd83;border-radius:4px;padding:13px;font:14px system-ui;min-height:48px;margin:8px 0}
+    label{font-size:12px}.switch{display:flex;gap:8px;margin:8px 0}.switch button{flex:1;padding:12px}.versions{font-size:12px;line-height:1.5;padding-left:20px}.versions a{display:inline-block;padding:6px 0}.versions a[aria-current]{color:#d7bd83;font-weight:700}#description{font-size:12px;line-height:1.6;color:#d8ddd5}
+    @media(max-width:600px){.panel{top:90px;bottom:85px;left:7vw}h1{font-size:34px}}
+  </style>
+  <script src="../vendor/aframe-1.7.1.min.js"></script>
+  
+  <script type="module" src="../src/battle-player.js?v=3f"></script>
+</head>
+<body >
+  <a-scene renderer="antialias: true; colorManagement: true; maxCanvasWidth: 4096; maxCanvasHeight: 4096" webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: " xr-mode-ui="enabled: false" loading-screen="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-sky id="sky" rotation="0 -90 0" color="#18211d" radius="100" segments-width="96" segments-height="48"></a-sky>
+    <a-entity id="observer" camera="active: true" position="0 0 0" wasd-controls="enabled: false" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: false"></a-entity>
+  </a-scene>
+  <div class="shade" aria-hidden="true"></div>
+  <header><a class="brand" href="../">◇ D&D IMMERSIVE WORLDS</a><span class="badge">COMPARAÇÃO · 360°</span></header>
+  <main class="panel">
+    <p class="eyebrow">PRAÇA MONUMENTAL · CONFRONTO FINAL</p>
+    <h1>Elysia e<br>Morgrath.</h1>
+    <p class="intro">Uma cena contínua em reconstrução. Trilha sombria, vento e efeitos ancorados na praça. Comece em 4K e volume baixo. Use fones estéreo no diagnóstico.</p>
+    <section aria-label="Controles de áudio" style="margin:12px 0;padding:12px;border:1px solid #d7bd8366">
+<button id="audio-toggle" aria-pressed="false">Ativar trilha e ambiente</button>
+<p id="audio-status" role="status" aria-live="polite" data-state="off">Áudio desligado. Ative quando desejar.</p>
+<label for="volume-master" style="display:block">Volume geral</label><input id="volume-master" type="range" min="0" max="1" step="0.01" value="0.65" style="width:100%;min-height:32px">
+<label for="volume-ambience" style="display:block">Ambiente contínuo</label><input id="volume-ambience" type="range" min="0" max="1" step="0.01" value="0.65" style="width:100%;min-height:32px">
+<label for="volume-music" style="display:block">Música</label><input id="volume-music" type="range" min="0" max="1" step="0.01" value="0.28" style="width:100%;min-height:32px">
+<label for="volume-effects" style="display:block">Efeitos espaciais</label><input id="volume-effects" type="range" min="0" max="1" step="0.01" value="0.45" style="width:100%;min-height:32px">
+</section><details><summary>Áudio e uso em VR</summary><p>Ative antes de entrar em VR. Ao girar a cabeça, as fontes ficam na praça. Entrar ou sair de VR mantém a reprodução; sair da página ou deixá-la em segundo plano pausa o áudio. A música é independente e pode ficar em zero. <a href="../LICENSES-BATTLE.txt">Créditos e licenças dos sons</a>.</p></details>
+    <details open><summary>Diagnóstico direcional isolado</summary>
+<p>Interrompe toda a música e ambientação. Reproduz o mesmo sinal mono na posição escolhida, relativa à frente inicial do panorama (0°); ao girar a cabeça a fonte fica no mundo. Frente/trás e acima podem ser ambíguos com HRTF genérico. Ajuste o volume de efeitos.</p>
+<label for="diagnostic-position">Posição esperada</label><select id="diagnostic-position"><option value="front">À frente · 0°</option><option value="back">Atrás · 180°</option><option value="left">À esquerda · −90°</option><option value="right">À direita · +90°</option><option value="above">Acima · +90° vertical</option></select>
+<button id="diagnostic-play">Reproduzir sinal isolado</button><button id="resume-battle" class="quiet">Retomar batalha</button>
+<p>No computador, escolha uma posição e reproduza o sinal isolado. Para testar no Quest, inicie a sequência abaixo e entre em VR antes dos 15 segundos: frente aos 15 s, atrás aos 23 s, esquerda aos 31 s, direita aos 39 s e acima aos 47 s. Mantenha a orientação inicial no primeiro ciclo; depois repita girando a cabeça.</p>
+<button id="diagnostic-sequence">Iniciar sequência para VR · 15 s de espera</button><p id="diagnostic-sequence-status" role="status"></p>
+</details>
+    <label for="scenario">Experiência imersiva</label><select id="scenario"><option value="integrated-a">F-A · Regeneração uniforme</option><option value="integrated-b">F-B · Reconstrução de identidade</option><option value="previous-a">Anterior · Frente protegida</option></select>
+    <label id="quality-label" for="quality" hidden>Resolução de visualização</label>
+    <select id="quality" hidden><option value="4096">4K · carregamento mais leve</option><option value="8192">8K · maior memória, quando disponível</option></select>
+    <div class="switch"><button id="previous" disabled>← Anterior</button><button id="next" disabled>Próxima →</button></div>
+    <p id="description"></p>
+    <button id="enter-vr" disabled>Carregando experiência…</button>
+    <p id="status" role="status" aria-live="polite">Carregando panorama…</p>
+    <details><summary>Comparação e histórico</summary><p><a href="?scene=integrated-a" data-scene="integrated-a">F-A</a> · <a href="?scene=integrated-b" data-scene="integrated-b">F-B</a> · <a href="?scene=previous-a" data-scene="previous-a">Anterior A</a> · <a href="elysia.html?scene=b">Anterior B com camadas</a></p></details>
+    <details><summary>Como comparar no Quest 2</summary><p>Escolha uma versão, aguarde o carregamento e entre em VR. Para trocar, saia de VR pelo menu do navegador/Meta, selecione outra versão e entre novamente. Tudo carrega pelo site, sem cabos ou arquivos locais. No computador, arraste a paisagem.</p></details>
+    <details><summary>4K ou 8K?</summary><p>Comece em 4K. Nos refinamentos, escolha 8K para comparar a nitidez. 8K ampliado por IA não é geração nativa 8K e exige mais memória. Se houver instabilidade, recarregue em 4K. O site verifica o suporte à dimensão da textura, mas isso não garante memória suficiente no headset.</p></details>
+    <details><summary>Investigação de profundidade · opcional</summary><p><a href="../assets/generated/battle-depth-comparison.jpg" target="_blank" rel="noopener noreferrer">Comparar seis vistas com profundidade relativa estimada</a>. É um diagnóstico 2D, não ambiente 3D nem profundidade métrica. Escalas entre faces podem discordar; não há locomoção ou paralaxe ativada.</p></details>
+    <p id="limitations" class="intro">Imagens experimentais: podem apresentar objetos deformados, diferenças de iluminação e junções visíveis. A qualidade das áreas geradas ainda é inferior à referência.</p>
+    <button id="look-seam" class="quiet">Centralizar junção no navegador</button><br>
+    <button id="hide-panel" class="quiet">Ocultar painel ↗</button>
+  </main>
+  <button id="show-panel" class="restore" hidden>Mostrar comparação</button>
+  <footer><a href="entreposto-audio.html">Entreposto aprovado →</a><a href="elysia.html">Experimentos anteriores →</a><a href="../">Início</a></footer>
+  <noscript>Ative o JavaScript para selecionar e visualizar os panoramas.</noscript>
+</body>
+</html>
