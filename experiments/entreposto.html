@@ -15,7 +15,7 @@
     @media(max-width:600px){.panel{top:90px;bottom:85px;left:7vw}h1{font-size:34px}}
   </style>
   <script src="../vendor/aframe-1.7.1.min.js"></script>
-  <script type="module" src="../src/entreposto.js"></script>
+  <script type="module" src="../src/entreposto.js?v=2g"></script>
 </head>
 <body>
   <a-scene renderer="antialias: true; colorManagement: true; maxCanvasWidth: 4096; maxCanvasHeight: 4096" webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: " xr-mode-ui="enabled: false" loading-screen="enabled: false" device-orientation-permission-ui="enabled: false">
@@ -42,6 +42,9 @@
         <option value="f-light">7 · Nitidez + iluminação suave</option>
         <option value="f-standing">8 · Observador em pé · experimental</option>
       </optgroup>
+      <optgroup label="Missão 2G · reconstrução localizada">
+        <option value="f-seam">9 · Junção reconstruída</option>
+      </optgroup>
     </select>
     <label id="quality-label" for="quality" hidden>Resolução de visualização</label>
     <select id="quality" hidden><option value="4096">4K · carregamento mais leve</option><option value="8192">8K · maior memória, quando disponível</option></select>
@@ -58,14 +61,16 @@
       <li><a href="?scene=f-sharp" data-scene="f-sharp">Maior nitidez</a></li>
       <li><a href="?scene=f-light" data-scene="f-light">Nitidez + iluminação suave</a></li>
       <li><a href="?scene=f-standing" data-scene="f-standing">Observador em pé · experimental</a></li>
+      <li><a href="?scene=f-seam" data-scene="f-seam">Junção reconstruída · experimental</a></li>
     </ol></details>
     <details><summary>Como comparar no Quest 2</summary><p>Escolha uma versão, aguarde o carregamento e entre em VR. Para trocar, saia de VR pelo menu do navegador/Meta, selecione outra versão e entre novamente. Tudo carrega pelo site, sem cabos ou arquivos locais. No computador, arraste a paisagem.</p></details>
     <details><summary>4K ou 8K?</summary><p>Comece em 4K. Nos refinamentos, escolha 8K para comparar a nitidez. 8K ampliado por IA não é geração nativa 8K e exige mais memória. Se houver instabilidade, recarregue em 4K. O site verifica o suporte à dimensão da textura, mas isso não garante memória suficiente no headset.</p></details>
     <p id="limitations" class="intro">Imagens experimentais: podem apresentar objetos deformados, diferenças de iluminação e junções visíveis. A qualidade das áreas geradas ainda é inferior à referência.</p>
+    <button id="look-seam" class="quiet">Centralizar junção no navegador</button><br>
     <button id="hide-panel" class="quiet">Ocultar painel ↗</button>
   </main>
   <button id="show-panel" class="restore" hidden>Mostrar comparação</button>
-  <footer><span>360° · COMPARAÇÃO VISUAL</span><a href="../">Voltar ao protótipo</a></footer>
+  <footer><a href="praca-pedra.html">Comparar Praça da Pedra →</a><a href="../">Voltar ao protótipo</a></footer>
   <noscript>Ative o JavaScript para selecionar e visualizar os panoramas.</noscript>
 </body>
 </html>
