@@ -39,6 +39,7 @@ async function show(id,{historyMode='push',requestedQuality=quality.value,fallba
     previous.disabled=false;next.disabled=false;updateVR();
     sky.dataset.resolution=String(width);sky.dataset.loadMs=String(Math.round(performance.now()-started));
     status.textContent=`${fallbackNotice}${item.label} pronta · ${width} × ${width/2}. ${supported?'Entre em VR para explorar.':'Arraste para explorar. VR disponível no Quest em HTTPS.'}${width===8192?' 8K experimental: avalie nitidez e estabilidade.':''}`;
+    scene.emit('panorama-ready',{id,width,vrSupported:supported},false);
   }catch(error){
     if(attempt!==serial)return;
     if(requestedQuality==='8192'&&!scene.renderer.getContext().isContextLost()){

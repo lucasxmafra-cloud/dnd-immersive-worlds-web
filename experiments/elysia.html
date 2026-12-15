@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111c1a">
+  <title>Elysia · Preservação para VR</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .panel{width:min(440px,86vw);top:110px;bottom:75px;transform:none;overflow:auto;padding:0 12px 12px 0}
+    h1{font-size:clamp(34px,4vw,52px);letter-spacing:-1px;margin:12px 0}.intro{display:block;font-size:13px;line-height:1.5}
+    select{width:100%;background:#14231c;color:#f8f4e9;border:1px solid #d7bd83;border-radius:4px;padding:13px;font:14px system-ui;min-height:48px;margin:8px 0}
+    label{font-size:12px}.switch{display:flex;gap:8px;margin:8px 0}.switch button{flex:1;padding:12px}.versions{font-size:12px;line-height:1.5;padding-left:20px}.versions a{display:inline-block;padding:6px 0}.versions a[aria-current]{color:#d7bd83;font-weight:700}#description{font-size:12px;line-height:1.6;color:#d8ddd5}
+    @media(max-width:600px){.panel{top:90px;bottom:85px;left:7vw}h1{font-size:34px}}
+  </style>
+  <script src="../vendor/aframe-1.7.1.min.js"></script>
+  <script type="module" src="../src/elysia.js?v=3"></script>
+</head>
+<body>
+  <a-scene renderer="antialias: true; colorManagement: true; maxCanvasWidth: 4096; maxCanvasHeight: 4096" webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: " xr-mode-ui="enabled: false" loading-screen="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-sky id="sky" color="#18211d" radius="100" rotation="0 -90 0" segments-width="96" segments-height="48"></a-sky>
+    <a-entity id="observer" camera="active: true" position="0 0 0" wasd-controls="enabled: false" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: false"></a-entity>
+  </a-scene>
+  <div class="shade" aria-hidden="true"></div>
+  <header><a class="brand" href="../">◇ D&D IMMERSIVE WORLDS</a><span class="badge">COMPARAÇÃO · 360°</span></header>
+  <main class="panel">
+    <p class="eyebrow">TRANSFORMAÇÃO · APARÊNCIA ORIGINAL PROTEGIDA</p>
+    <h1>A transformação<br>de Lady Elysia.</h1>
+    <p class="intro">Compare um panorama com região frontal protegida e uma composição por camadas. A opção A é o ponto de partida. Use 8K para avaliar as feições, se o headset permanecer estável.</p>
+    <label for="scenario">Experiência imersiva</label>
+    <select id="scenario">
+      <option value="a">A · Panorama com região protegida</option>
+      <option value="b">B · Personagens originais em camadas 2,5D</option>
+    </select>
+    <label id="quality-label" for="quality" hidden>Resolução de visualização</label>
+    <select id="quality" hidden><option value="4096">4K · carregamento mais leve</option><option value="8192">8K · maior memória, quando disponível</option></select>
+    <div class="switch"><button id="previous" disabled>← Anterior</button><button id="next" disabled>Próxima →</button></div>
+    <p id="description"></p>
+    <button id="enter-vr" disabled>Carregando experiência…</button>
+    <p id="status" role="status" aria-live="polite">Carregando panorama…</p>
+    <details><summary>Acesso direto a todas as versões</summary><ol class="versions">
+      <li><a href="?scene=a" data-scene="a">A · Panorama protegido</a></li>
+      <li><a href="?scene=b" data-scene="b">B · Camadas 2,5D</a></li>
+    </ol></details>
+    <details><summary>Como comparar no Quest 2</summary><p>Escolha uma versão, aguarde o carregamento e entre em VR. Para trocar, saia de VR pelo menu do navegador/Meta, selecione outra versão e entre novamente. Tudo carrega pelo site, sem cabos ou arquivos locais. No computador, arraste a paisagem.</p></details>
+    <details><summary>4K ou 8K?</summary><p>Comece em 4K. Quando disponível, escolha 8K para comparar a nitidez. 8K ampliado por IA não é geração nativa 8K e exige mais memória. Se houver instabilidade, recarregue em 4K. O site verifica o suporte à dimensão da textura, mas isso não garante memória suficiente no headset.</p></details>
+    <p id="limitations" class="intro">Experimento: campo de visão estimado, sem calibração da altura. 4K/8K são montagens com fundo ampliado e referência frontal preservada; os personagens não foram regenerados. Camadas podem revelar bordas e profundidade plana. Avaliação física pendente.</p>
+    <button id="look-seam" class="quiet">Centralizar junção no navegador</button><br>
+    <button id="hide-panel" class="quiet">Ocultar painel ↗</button>
+  </main>
+  <button id="show-panel" class="restore" hidden>Mostrar comparação</button>
+  <footer><a href="entreposto-audio.html">Entreposto com áudio →</a><a href="../">Voltar ao protótipo</a></footer>
+  <noscript>Ative o JavaScript para selecionar e visualizar os panoramas.</noscript>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111c1a">
+  <title>Entreposto · Áudio imersivo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .panel{width:min(440px,86vw);top:110px;bottom:75px;transform:none;overflow:auto;padding:0 12px 12px 0}
+    h1{font-size:clamp(34px,4vw,52px);letter-spacing:-1px;margin:12px 0}.intro{display:block;font-size:13px;line-height:1.5}
+    select{width:100%;background:#14231c;color:#f8f4e9;border:1px solid #d7bd83;border-radius:4px;padding:13px;font:14px system-ui;min-height:48px;margin:8px 0}
+    label{font-size:12px}.switch{display:flex;gap:8px;margin:8px 0}.switch button{flex:1;padding:12px}.versions{font-size:12px;line-height:1.5;padding-left:20px}.versions a{display:inline-block;padding:6px 0}.versions a[aria-current]{color:#d7bd83;font-weight:700}#description{font-size:12px;line-height:1.6;color:#d8ddd5}
+    @media(max-width:600px){.panel{top:90px;bottom:85px;left:7vw}h1{font-size:34px}}
+  </style>
+  <script src="../vendor/aframe-1.7.1.min.js"></script>
+  <script type="module" src="../src/entreposto.js?v=3"></script>
+  <script type="module" src="../src/soundscape-player.js?v=3"></script>
+</head>
+<body data-default-scene="f-seam">
+  <a-scene renderer="antialias: true; colorManagement: true; maxCanvasWidth: 4096; maxCanvasHeight: 4096" webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: " xr-mode-ui="enabled: false" loading-screen="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-sky id="sky" color="#18211d" radius="100" segments-width="96" segments-height="48"></a-sky>
+    <a-entity id="observer" camera="active: true" position="0 0 0" wasd-controls="enabled: false" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: false"></a-entity>
+  </a-scene>
+  <div class="shade" aria-hidden="true"></div>
+  <header><a class="brand" href="../">◇ D&D IMMERSIVE WORLDS</a><span class="badge">COMPARAÇÃO · 360°</span></header>
+  <main class="panel">
+    <p class="eyebrow">ARMAZÉM ABANDONADO · AMBIENTE SONORO</p>
+    <h1>Entreposto da<br>Última Remessa.</h1>
+    <p class="intro">Ative o áudio e explore o armazém. Vento, canal, madeira e pequenos sons espaciais compõem uma atmosfera discreta. Use fones estéreo para avaliar as direções.</p>
+    <section aria-label="Controles de áudio" style="margin:12px 0;padding:12px;border:1px solid #d7bd8366">
+<button id="audio-toggle" aria-pressed="false">Ativar áudio</button>
+<label for="audio-bank" style="display:block;margin-top:8px">Efeitos sonoros</label>
+<select id="audio-bank"><option value="original">Síntese discreta · padrão</option><option value="ai">AudioLDM · comparação experimental</option></select>
+<p id="audio-status" role="status" aria-live="polite" data-state="off">Áudio desligado. Ative quando desejar.</p>
+<label for="volume-master" style="display:block">Volume geral</label><input id="volume-master" type="range" min="0" max="1" step="0.01" value="0.65" style="width:100%;min-height:32px">
+<label for="volume-ambience" style="display:block">Ambiente contínuo</label><input id="volume-ambience" type="range" min="0" max="1" step="0.01" value="0.65" style="width:100%;min-height:32px">
+<label for="volume-music" style="display:block">Música</label><input id="volume-music" type="range" min="0" max="1" step="0.01" value="0.28" style="width:100%;min-height:32px">
+<label for="volume-effects" style="display:block">Efeitos espaciais</label><input id="volume-effects" type="range" min="0" max="1" step="0.01" value="0.45" style="width:100%;min-height:32px">
+</section><details><summary>Áudio e uso em VR</summary><p>Ative antes de entrar em VR. Ao girar a cabeça, as fontes ficam no armazém. Entrar ou sair de VR mantém a reprodução; sair da página ou deixá-la em segundo plano pausa o áudio. A música é independente e pode ficar em zero. <a href="../LICENSES-AUDIO.txt">Créditos e licenças dos sons</a>.</p></details>
+    <label for="scenario">Experiência imersiva</label>
+    <select id="scenario">
+      <optgroup label="Experimentos anteriores preservados">
+      <option value="xl-v1">1 · SDXL V1</option>
+      <option value="xl-v2">2 · SDXL V2</option>
+      <option value="klein-v1">3 · Klein V1</option>
+      <option value="klein-v2">4 · Klein V2</option>
+      <option value="uniforme">5 · Uniforme original · referência</option>
+      </optgroup>
+      <optgroup label="Missão 2F · refinamento visual">
+        <option value="f-sharp">6 · Maior nitidez</option>
+        <option value="f-light">7 · Nitidez + iluminação suave</option>
+        <option value="f-standing">8 · Observador em pé · experimental</option>
+      </optgroup>
+      <optgroup label="Missão 2G · reconstrução localizada">
+        <option value="f-seam">9 · Junção reconstruída</option>
+      </optgroup>
+    </select>
+    <label id="quality-label" for="quality" hidden>Resolução de visualização</label>
+    <select id="quality" hidden><option value="4096">4K · carregamento mais leve</option><option value="8192">8K · maior memória, quando disponível</option></select>
+    <div class="switch"><button id="previous" disabled>← Anterior</button><button id="next" disabled>Próxima →</button></div>
+    <p id="description"></p>
+    <button id="enter-vr" disabled>Carregando experiência…</button>
+    <p id="status" role="status" aria-live="polite">Carregando panorama…</p>
+    <details><summary>Acesso direto a todas as versões</summary><ol class="versions">
+      <li><a href="?scene=xl-v1" data-scene="xl-v1">SDXL V1</a></li>
+      <li><a href="?scene=xl-v2" data-scene="xl-v2">SDXL V2</a></li>
+      <li><a href="?scene=klein-v1" data-scene="klein-v1">Klein V1</a></li>
+      <li><a href="?scene=klein-v2" data-scene="klein-v2">Klein V2</a></li>
+      <li><a href="?scene=uniforme" data-scene="uniforme">Alternativa mais uniforme</a></li>
+      <li><a href="?scene=f-sharp" data-scene="f-sharp">Maior nitidez</a></li>
+      <li><a href="?scene=f-light" data-scene="f-light">Nitidez + iluminação suave</a></li>
+      <li><a href="?scene=f-standing" data-scene="f-standing">Observador em pé · experimental</a></li>
+      <li><a href="?scene=f-seam" data-scene="f-seam">Junção reconstruída · experimental</a></li>
+    </ol></details>
+    <details><summary>Como comparar no Quest 2</summary><p>Escolha uma versão, aguarde o carregamento e entre em VR. Para trocar, saia de VR pelo menu do navegador/Meta, selecione outra versão e entre novamente. Tudo carrega pelo site, sem cabos ou arquivos locais. No computador, arraste a paisagem.</p></details>
+    <details><summary>4K ou 8K?</summary><p>Comece em 4K. Nos refinamentos, escolha 8K para comparar a nitidez. 8K ampliado por IA não é geração nativa 8K e exige mais memória. Se houver instabilidade, recarregue em 4K. O site verifica o suporte à dimensão da textura, mas isso não garante memória suficiente no headset.</p></details>
+    <p id="limitations" class="intro">Imagens experimentais: podem apresentar objetos deformados, diferenças de iluminação e junções visíveis. A qualidade das áreas geradas ainda é inferior à referência.</p>
+    <button id="look-seam" class="quiet">Centralizar junção no navegador</button><br>
+    <button id="hide-panel" class="quiet">Ocultar painel ↗</button>
+  </main>
+  <button id="show-panel" class="restore" hidden>Mostrar comparação</button>
+  <footer><a href="elysia.html">Elysia e Morgrath →</a><a href="../">Voltar ao protótipo</a></footer>
+  <noscript>Ative o JavaScript para selecionar e visualizar os panoramas.</noscript>
+</body>
+</html>

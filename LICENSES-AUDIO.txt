@@ -1,0 +1,23 @@
+D&D IMMERSIVE WORLDS — AUDIO CREDITS / NONCOMMERCIAL PROTOTYPE
+
+entreposto-music.mp3: generated locally with Meta/Facebook MusicGen Small,
+https://huggingface.co/facebook/musicgen-small
+Model weights: CC BY-NC 4.0; inference code: MIT. Three independently generated
+instrumental clips were level matched, crossfaded and made into a loop.
+No third-party song recording was copied or sampled by this project.
+
+ai-wind.mp3, ai-drip.mp3, ai-chain.mp3: generated locally with AudioLDM Small Full V2,
+https://huggingface.co/cvssp/audioldm-s-full-v2
+Model: CC BY-NC-SA 4.0. Experimental outputs, normalized and faded/looped.
+
+entreposto-ambience.mp3, torch.mp3, drip.mp3, chain.mp3, wood.mp3, rats.mp3:
+original deterministic digital synthesis by D&D Immersive Worlds. These are
+synthetic sound designs, not recordings of real locations or animals.
+
+The new audio assets in this noncommercial prototype are offered under
+CC BY-NC-SA 4.0 where copyright or related rights apply:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Attribution: D&D Immersive Worlds; include the model attribution above for AI files.
+No rights to unrelated recordings, campaign characters or other campaign content
+are granted by this notice. Model weights and original reference images are not
+distributed by the application. No paid service was used.
