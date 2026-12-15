@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Abrir panorama privado · D&D Immersive Worlds</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../vendor/aframe-1.7.1.min.js"></script>
+  <script type="module" src="../src/local-viewer.js"></script>
+</head>
+<body>
+  <a-scene renderer="antialias: true; colorManagement: true" webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: " xr-mode-ui="enabled: false" loading-screen="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-sky id="sky" color="#18211d" radius="100" segments-width="96" segments-height="48"></a-sky>
+    <a-entity camera="active: true" position="0 0 0" wasd-controls="enabled: false" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: false"></a-entity>
+  </a-scene>
+  <div class="shade" aria-hidden="true"></div>
+  <header><a class="brand" href="../">◇ D&D IMMERSIVE WORLDS</a><span class="badge">ARQUIVO LOCAL</span></header>
+  <main class="panel">
+    <p class="eyebrow">SUA IMAGEM FICA NESTE DISPOSITIVO.</p>
+    <h1>Seu mundo,<br>ao redor.</h1>
+    <p class="intro">Abra um JPEG ou PNG panorâmico 2:1.<br>O arquivo é lido localmente e não é enviado ao site.</p>
+    <p><label for="local-panorama">Escolher panorama neste dispositivo</label></p>
+    <input id="local-panorama" type="file" accept="image/jpeg,image/png">
+    <p id="status" role="status" aria-live="polite">Nenhum panorama selecionado.</p>
+    <button id="enter-vr" disabled>Entrar em realidade virtual</button>
+    <details><summary>Como testar no Quest</summary><p>Copie o panorama para Downloads do headset. Selecione-o acima, aguarde o carregamento e entre em VR. Saia pelo menu do navegador/Meta. No computador, arraste a paisagem. A página não salva o arquivo; selecione novamente após recarregar.</p></details>
+    <button id="hide-panel" class="quiet">Ocultar painel ↗</button>
+  </main>
+  <button id="show-panel" class="restore" hidden>Mostrar painel</button>
+  <footer><span>360° · VISUALIZAÇÃO LOCAL · SEM UPLOAD</span><a href="../">Voltar ao ambiente de teste</a></footer>
+</body>
+</html>
