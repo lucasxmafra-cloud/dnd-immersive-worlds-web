@@ -15,7 +15,12 @@ export class HybridSoundscape extends SpatialSoundscape{
   this.analyser=c.createAnalyser();this.analyser.fftSize=2048;this.gains.master.connect(this.analyser);this.position=new AFRAME.THREE.Vector3();this.quaternion=new AFRAME.THREE.Quaternion();this.forward=new AFRAME.THREE.Vector3();this.up=new AFRAME.THREE.Vector3();
   c.onstatechange=()=>{if(this.desired&&c.state!=='running'&&!document.hidden){this.clearTimers();this.notify('paused','Áudio pausado. Toque em retomar.');}};
  }
- async load(){await super.load();for(const file of [this.config.events[0].file,this.config.events[1].file,...this.config.continuous.map(x=>x.file)])if(!this.buffers.has(file)){this.loading=null;throw Error('Uma fonte principal não carregou. Tente ativar novamente.');}}
+ async load(){
+  if(!this.loading){const files=[this.config.ambience,this.config.music,...this.config.continuous.map(x=>x.file),...this.config.events.map(x=>x.file)];
+   this.loading=Promise.allSettled([...new Set(files)].map(async file=>{if(this.buffers.has(file))return;const url=new URL('../assets/audio/'+file,import.meta.url);if(file.startsWith('storm-'))url.searchParams.set('revision','3gfinal2');const response=await fetch(url);if(!response.ok)throw Error('Áudio indisponível: '+file);this.buffers.set(file,await this.context.decodeAudioData(await response.arrayBuffer()));})).then(results=>{this.failures=results.filter(x=>x.status==='rejected').length;if(this.failures)this.loading=null;});
+  }await this.loading;
+  for(const file of [this.config.ambience,this.config.events[0].file,this.config.events[1].file,...this.config.continuous.map(x=>x.file)])if(!this.buffers.has(file)){this.loading=null;throw Error('Uma fonte principal não carregou. Tente ativar novamente.');}
+ }
  async start(){
   if(this.desired&&this.state==='playing'&&this.mode==='storm')return;this.desired=true;this.mode='storm';const token=++this.serial;
   try{if(!this.context||this.context.state==='closed')this.graph();const unlocked=this.context.resume();this.notify('loading','Preparando a tempestade…');await unlocked;await this.load();if(token!==this.serial||!this.desired)return;

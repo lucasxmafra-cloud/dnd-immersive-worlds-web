@@ -1,6 +1,6 @@
 import {startComparison} from './compare-viewer.js';
 import {HybridWorld} from './hybrid-world.js?v=3gfinal1';
-import {HybridSoundscape} from './hybrid-audio.js?v=3gfinal1';
+import {HybridSoundscape} from './hybrid-audio.js?v=3gfinal2';
 const scene=document.querySelector('a-scene');
 if(!scene.hasLoaded)await new Promise(resolve=>scene.addEventListener('loaded',resolve,{once:true}));
 const world=new HybridWorld(scene);window.hybrid=world;
