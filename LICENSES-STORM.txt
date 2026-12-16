@@ -1,0 +1,40 @@
+REFINAMENTO FINAL DA EXPERIENCIA HIBRIDA — EFEITOS NOVOS
+
+Banco padrao de tempestade: gravacoes reais licenciadas CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+storm-recorded-close.mp3: "Thunder at close range", stondi.
+https://freesound.org/people/stondi/sounds/354023/
+storm-recorded-peal.mp3: "Thunder, Close", Fission9.
+https://freesound.org/people/Fission9/sounds/505113/
+Recortado para excluir a parte final em que o autor informa uma ave.
+storm-recorded-distant.mp3: "Distant Thunder 1", Fission9.
+https://freesound.org/people/Fission9/sounds/581122/
+storm-recorded-wind.mp3: "Wind - Low Frequency, Warm and Strong", bassimat.
+https://freesound.org/people/bassimat/sounds/861757/
+
+Foram utilizadas as previas publicas comprimidas do player do Freesound,
+nao os arquivos originais protegidos por login. Nao houve acesso a conta,
+compra ou contorno de autenticacao. Creditos preservados voluntariamente.
+Tratamento: corte, conversao de fontes posicionais para mono, filtro subsônico,
+ajuste de nivel, fades; vento difuso estereo com crossfade circular.
+Nao sao gravacoes realizadas pelo projeto, nem audio sem perdas.
+
+Demais arquivos storm-ai-*, storm-monument, storm-elysia, storm-morgrath,
+storm-wind-gust, storm-arc e storm-cloth: novas geracoes locais individuais
+com AudioLDM Small Full v2, CVSSP / University of Surrey.
+https://huggingface.co/cvssp/audioldm-s-full-v2
+Pesos CC BY-NC-SA 4.0. Estes derivados sao disponibilizados sob CC BY-NC-SA
+4.0, na medida em que direitos autorais ou conexos sejam aplicaveis.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Credito: CVSSP / AudioLDM e D&D Immersive Worlds.
+Audio IA nativo 16 kHz; exportacao em 32 kHz nao adiciona detalhe nativo.
+Houve ajustes de nivel, envelopes sutis e crossfades de loops.
+Os prompts nao garantem fidelidade sonora; avaliacao auditiva ainda necessaria.
+
+Nenhum efeito anterior do Entreposto ou da batalha foi entrada desta geracao
+ou integra a nova mixagem. Nao se utilizou MusicGen para criar efeitos.
+As duas musicas originais foram preservadas byte a byte; ver LICENSES-HYBRID.txt.
+O panorama e os modelos GLB nao foram regenerados ou modificados.
+A pagina hibrido-aprovado.html preserva a experiencia anterior, inclusive seu
+audio antigo, exclusivamente para comparacao/restauracao.

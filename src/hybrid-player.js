@@ -1,14 +1,19 @@
 import {startComparison} from './compare-viewer.js';
-import {HybridWorld} from './hybrid-world.js';
-import {HybridSoundscape} from './hybrid-audio.js';
+import {HybridWorld} from './hybrid-world.js?v=3gfinal1';
+import {HybridSoundscape} from './hybrid-audio.js?v=3gfinal1';
 const scene=document.querySelector('a-scene');
 if(!scene.hasLoaded)await new Promise(resolve=>scene.addEventListener('loaded',resolve,{once:true}));
 const world=new HybridWorld(scene);window.hybrid=world;
 const audio=new HybridSoundscape(scene,world,({state,message})=>{const el=document.querySelector('#audio-status');el.dataset.state=state;el.textContent=message;document.querySelector('#audio-toggle').textContent=state==='paused'?'Retomar áudio':audio.desired?'Desativar áudio':'Ativar áudio';document.querySelector('#audio-toggle').setAttribute('aria-pressed',String(audio.desired));});window.soundscape=audio;
 AFRAME.registerComponent('hybrid-update',{tick(time,delta){world.tick(document.hidden?0:delta);},tock(){audio.updateListener();}});scene.setAttribute('hybrid-update','');
-for(const [key,label]of Object.entries({master:'Geral',music:'Música',ambience:'Ambiente',characters:'Personagens',magic:'Efeitos mágicos'})){const l=document.createElement('label');l.htmlFor='volume-'+key;l.textContent=label;const input=document.createElement('input');input.type='range';input.id=l.htmlFor;input.min=0;input.max=1;input.step=.01;input.value=audio.levels[key];input.addEventListener('input',()=>audio.setVolume(key,input.value));document.querySelector('#audio-controls').append(l,input);}
+for(const [key,label]of Object.entries({master:'Geral',music:'Música',storm:'Tempestade e trovões',wind:'Vento',monument:'Energia do monumento',characters:'Personagens',secondary:'Ambiente secundário'})){const l=document.createElement('label');l.htmlFor='volume-'+key;l.textContent=label;const input=document.createElement('input');input.type='range';input.id=l.htmlFor;input.min=0;input.max=1;input.step=.01;input.value=audio.levels[key];input.addEventListener('input',()=>audio.setVolume(key,input.value));document.querySelector('#audio-controls').append(l,input);}
 document.querySelector('#audio-toggle').onclick=()=>audio.desired&&audio.state!=='paused'?audio.stop():audio.start();
 document.querySelector('#music').onchange=e=>audio.chooseMusic(e.target.value);
+document.querySelector('#sound-bank').onchange=e=>audio.chooseBank(e.target.value);
+for(const[id,source]of Object.entries(audio.diagnosticSources())){const option=document.createElement('option');option.value=id;option.textContent=source.label;document.querySelector('#diagnostic-source').append(option);}
+document.querySelector('#diagnostic-play').onclick=()=>audio.diagnostic(document.querySelector('#diagnostic-source').value);
+document.querySelector('#diagnostic-repeat').onclick=()=>audio.diagnostic(document.querySelector('#diagnostic-source').value,true);
+document.querySelector('#resume-storm').onclick=()=>audio.start();
 document.querySelector('#models-visible').onchange=e=>{world.modelsVisible=e.target.checked;world.apply();};
 document.querySelector('#effects-visible').onchange=e=>{world.effectsVisible=e.target.checked;world.apply();};
 document.querySelector('#enter-vr').addEventListener('click',e=>{if(world.mode!=='empty'&&!world.ready){e.stopImmediatePropagation();document.querySelector('#model-status').textContent='Aguarde os modelos ou use a praça vazia.';}},true);

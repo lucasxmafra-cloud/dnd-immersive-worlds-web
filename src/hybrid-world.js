@@ -1,9 +1,10 @@
 const T=AFRAME.THREE;
 export const anchors={monument:[0,3,-16],braziers:[[-3.08,.6,-8.46],[2.33,.6,-8.69]]};
-export const defaults={version:1,amplitude:.12,period:6,actors:{elysia:{angle:29,distance:7,feet:-.55,height:2.55,yaw:-15,light:1,visible:true},morgrath:{angle:0,distance:12.5,feet:-.9,height:2.7,yaw:0,light:1,visible:true}}};
+export const approvedElysia={angle:29,distance:7,feet:-.55,height:2.55,yaw:-15,light:1,visible:true};
+export const defaults={version:2,amplitude:.12,period:6,actors:{elysia:{...approvedElysia,distance:5.5,height:3.2,feet:-.65},morgrath:{angle:0,distance:12.5,feet:-.9,height:2.7,yaw:0,light:1,visible:true}}};
 const limits={angle:[-180,180,1,'°'],distance:[3,25,.1,'m'],feet:[-6,6,.05,'m'],height:[1,5,.05,'m'],yaw:[-180,180,1,'°'],light:[0,3,.05,'']};
 export function validateSettings(value){
-  if(value?.version!==1)throw Error('Versão de ajustes inválida.');
+  if(![1,2].includes(value?.version))throw Error('Versão de ajustes inválida.');
   const copy=structuredClone(defaults);
   for(const key of ['amplitude','period']){const n=value[key],range=key==='amplitude'?[0,.3]:[3,12];if(!Number.isFinite(n)||n<range[0]||n>range[1])throw Error('Animação inválida.');copy[key]=n;}
   for(const id of Object.keys(copy.actors))for(const key of Object.keys(copy.actors[id])){const v=value.actors?.[id]?.[key];if(key==='visible'){if(typeof v!=='boolean')throw Error('Visibilidade inválida.');}else if(!Number.isFinite(v)||v<limits[key][0]||v>limits[key][1])throw Error('Posição inválida.');copy.actors[id][key]=v;}
@@ -11,7 +12,7 @@ export function validateSettings(value){
 }
 export class HybridWorld{
   constructor(scene){this.scene=scene;this.root=document.querySelector('#actors').object3D;this.actors={};this.settings=structuredClone(defaults);this.mode='full';this.time=0;this.modelsVisible=true;this.effectsVisible=true;this.ready=false;this.dead=false;
-    try{const saved=localStorage.getItem('hybrid-composition-v1');if(saved)this.settings=validateSettings(JSON.parse(saved));}catch{}
+    try{const saved=localStorage.getItem('hybrid-composition-v2'),previous=localStorage.getItem('hybrid-composition-v1');if(saved)this.settings=validateSettings(JSON.parse(saved));else if(previous){this.settings=validateSettings(JSON.parse(previous));Object.assign(this.settings.actors.elysia,{distance:5.5,height:3.2,feet:-.65});}}catch{}
     this.lights=new T.Group();this.root.add(this.lights);this.lights.add(new T.HemisphereLight(0xb9b4e9,0x35262a,1.1));
     const fill=new T.DirectionalLight(0xffd7bc,.7);fill.position.set(0,4,3);this.lights.add(fill);
     const moon=new T.DirectionalLight(0xbab4ea,1.4);moon.position.set(-5,12,-3);this.lights.add(moon);
@@ -72,9 +73,10 @@ export class HybridWorld{
     }
     this.refreshControls();
     for(const key of ['amplitude','period'])document.querySelector('#'+key).addEventListener('input',e=>{this.settings[key]=Number(e.target.value);document.querySelector('#'+key+'-value').textContent=e.target.value+(key==='period'?' s':' m');});
-    document.querySelector('#save-settings').onclick=()=>{try{localStorage.setItem('hybrid-composition-v1',JSON.stringify(validateSettings(this.settings)));document.querySelector('#settings-status').textContent='Ajustes salvos neste navegador.';}catch{document.querySelector('#settings-status').textContent='Não foi possível salvar. Exporte os ajustes.';}};
+    document.querySelector('#save-settings').onclick=()=>{try{localStorage.setItem('hybrid-composition-v2',JSON.stringify(validateSettings(this.settings)));document.querySelector('#settings-status').textContent='Ajustes salvos neste navegador.';}catch{document.querySelector('#settings-status').textContent='Não foi possível salvar. Exporte os ajustes.';}};
     document.querySelector('#export-settings').onclick=()=>{const blob=new Blob([JSON.stringify(validateSettings(this.settings),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='praca-composicao.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-    document.querySelector('#reset-settings').onclick=()=>{this.settings=structuredClone(defaults);try{localStorage.removeItem('hybrid-composition-v1');}catch{}this.refreshControls();this.apply();document.querySelector('#settings-status').textContent='Composição inicial restaurada.';};
+    document.querySelector('#reset-settings').onclick=()=>{this.settings=structuredClone(defaults);try{localStorage.removeItem('hybrid-composition-v2');}catch{}this.refreshControls();this.apply();document.querySelector('#settings-status').textContent='Composição inicial restaurada.';};
+    for(const [id,preset]of [['elysia-approved',approvedElysia],['elysia-imposing',defaults.actors.elysia]])document.querySelector('#'+id).onclick=()=>{this.settings.actors.elysia=structuredClone(preset);this.refreshControls();this.apply();document.querySelector('#settings-status').textContent='Elysia ajustada; Morgrath e levitação preservados.';};
   }
   refreshControls(){for(const[id,s]of Object.entries(this.settings.actors))for(const[key,value]of Object.entries(s)){const input=document.querySelector('#'+id+'-'+key);if(key==='visible')input.checked=value;else{input.value=value;input.previousElementSibling.querySelector('output').textContent=value+' '+limits[key][3];}}
     for(const key of ['amplitude','period']){document.querySelector('#'+key).value=this.settings[key];document.querySelector('#'+key+'-value').textContent=this.settings[key]+(key==='period'?' s':' m');}
