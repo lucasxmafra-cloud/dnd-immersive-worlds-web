@@ -1,0 +1,24 @@
+EXPERIMENTO HIBRIDO — CREDITOS E CONDICOES DE USO
+
+Lady Elysia e Morgrath: modelos fornecidos pelo titular, gerados no plano pago
+do Meshy, conforme declaracao do usuario em 16/12/2026. Propriedade privada;
+publicacao destas copias otimizadas autorizada para a experiencia experimental.
+Nenhuma licenca geral de redistribuicao, uso comercial ou sublicenciamento
+dos personagens e concedida por esta pagina. Os originais nao sao publicados.
+Termos informativos: https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models
+
+Panorama: nova geracao local experimental a partir de referencia fornecida pelo
+usuario; FLUX.2 Klein 4B e adaptador ERP Apache-2.0, ver LICENSES-BATTLE.txt.
+As referencias originais e a documentacao privada nao integram esta publicacao.
+
+Musicas A e B: novas geracoes locais com MusicGen Medium, pesos Meta
+facebook/musicgen-medium, CC BY-NC 4.0. Credito: Meta / MusicGen.
+https://huggingface.co/facebook/musicgen-medium
+https://creativecommons.org/licenses/by-nc/4.0/
+Uso experimental nao comercial; nao constitui liberacao para uso comercial.
+Nenhuma musica do Entreposto foi usada como entrada ou base melodica.
+
+Bandeiras: sintese digital original do projeto. Demais efeitos: sinteses e
+geracoes locais ja creditadas em LICENSES-BATTLE.txt e LICENSES-AUDIO.txt.
+Cada fonte e posicionada independentemente; sons de personagens seguem os GLBs.
+Infraestrutura: A-Frame e Three.js, licencas MIT, ver vendor/aframe-1.7.1.min.js.
